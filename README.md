@@ -25,6 +25,15 @@ node /tmp/opencode/static-server.js /путь/к/папке todo-list 8017
 
 после чего открыть <http://localhost:8017/index.html>.
 
+## Размещение (GitHub Pages)
+
+Проект опубликован бесплатно на GitHub Pages:
+
+- сайт: <https://flanjik-pixel.github.io/todo-list/>
+- репозиторий: <https://github.com/flanjik-pixel/todo-list>
+
+Публикация строится из ветки `main`: изменения в `main` автоматически попадают на сайт.
+
 ## Структура проекта
 
 - `index.html` — разметка страницы, шаблон задачи, подключение скриптов;
