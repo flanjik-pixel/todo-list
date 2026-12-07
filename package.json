@@ -1,0 +1,9 @@
+{
+  "name": "spisok-zadach",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Простой сайт «Список задач» на чистых HTML, CSS и JavaScript.",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

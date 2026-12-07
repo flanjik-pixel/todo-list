@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Список задач</title>
+    <meta name="description" content="Простой список задач: добавляйте дела, отмечайте выполненные, удаляйте лишнее. Список сохраняется после перезагрузки.">
+    <meta name="theme-color" id="theme-color" content="#ffffff">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <script src="js/theme.js"></script>
+    <script>
+      // Тему применяем до первой отрисовки, чтобы страница не мигала.
+      (function () {
+        var storage = null;
+        try {
+          storage = window.localStorage;
+        } catch (error) {
+          storage = null;
+        }
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = TodoTheme.resolveTheme(
+          TodoTheme.readStoredTheme(storage),
+          systemDark
+        );
+      })();
+    </script>
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <h1 class="title">Список задач</h1>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+        </button>
+      </header>
+
+      <p class="status" id="status"></p>
+
+      <noscript>
+        <p class="notice">Для работы со списком нужен JavaScript.</p>
+      </noscript>
+
+      <form class="composer" id="composer" novalidate>
+        <label class="composer-label" for="new-task">Новая задача</label>
+        <div class="composer-row">
+          <input class="composer-input" id="new-task" name="title" type="text" maxlength="200" autocomplete="off" enterkeyhint="done">
+          <button class="button" type="submit">Добавить</button>
+        </div>
+        <p class="hint" id="composer-hint" hidden>Введите название задачи.</p>
+      </form>
+
+      <div class="filters" id="filters" role="group" aria-label="Какие задачи показывать" hidden>
+        <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Все</button>
+        <button class="filter" type="button" data-filter="active" aria-pressed="false">Активные</button>
+        <button class="filter" type="button" data-filter="completed" aria-pressed="false">Выполненные</button>
+      </div>
+
+      <ul class="tasks" id="task-list" role="list" hidden></ul>
+      <p class="empty" id="empty" hidden></p>
+
+      <footer class="footer" id="footer" hidden>
+        <button class="link-button" id="clear-completed" type="button"></button>
+      </footer>
+
+      <p class="notice" id="storage-notice" hidden>Браузер не даёт сохранить список: после перезагрузки задачи пропадут.</p>
+
+      <p class="visually-hidden" id="announcer" role="status"></p>
+    </main>
+
+    <div class="toast" id="toast" hidden>
+      <span class="toast-text" id="toast-text"></span>
+      <button class="toast-action" id="toast-undo" type="button">Вернуть</button>
+    </div>
+
+    <template id="task-template">
+      <li class="task">
+        <div class="task-inner">
+          <div class="task-row">
+            <label class="task-main">
+              <span class="task-box">
+                <input class="task-check" type="checkbox">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <circle class="task-box-ring" cx="12" cy="12" r="11"></circle>
+                  <path class="task-box-tick" d="M6.5 12.5l3.6 3.6 7.4-8.2" pathLength="1"></path>
+                </svg>
+              </span>
+              <span class="task-title"></span>
+            </label>
+            <button class="task-delete" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h18"></path>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path>
+                <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                <path d="M10 11v6"></path>
+                <path d="M14 11v6"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </li>
+    </template>
+
+    <script src="js/store.js"></script>
+    <script src="js/tasks.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
